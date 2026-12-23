@@ -160,7 +160,7 @@ def main():
         args_lanes = parser_lanes.parse_args()
     
         # 4. Generate and save the data
-        data_lanes = generate_loads(args_lanes.num_rows, args_lanes.seed)
+        data_lanes = generate_market_rates(args_lanes.num_rows, args_lanes.seed)
     
         if data_lanes:
             with open(args_lanes.output, mode="w", newline="", encoding="utf-8") as f:
@@ -195,7 +195,7 @@ def main():
         args_term = parser_term.parse_args()
     
         # 4. Generate and save the data
-        data_term = generate_loads(args_term.num_rows, args_term.seed)
+        data_term = generate_capacity(args_term.num_rows, args_term.seed)
     
         if data_term:
             with open(args_term.output, mode="w", newline="", encoding="utf-8") as f:
