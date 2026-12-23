@@ -18,7 +18,8 @@ def generate_loads(num_loads, seed=None): #note, should this cost prices  come f
     if seed != None:
         random.seed(seed)
     origin_list = ['Chicago', 'Detroit', 'Dallas', 'New York', 'Las Vegas', 'Miami', 'New Jersey']
-    destination_list = ['Chicago', 'Detroit', 'Dallas', 'New York', 'Las Vegas', 'Miami', 'New Jersey']
+    # destination_list = [i for i in origin_list if i != origin]
+    # destination_list = ['Chicago', 'Detroit', 'Dallas', 'New York', 'Las Vegas', 'Miami', 'New Jersey']
     equipment_list = ['Tractor', 'Trailer', 'Rail']
 
     records = []
@@ -26,7 +27,7 @@ def generate_loads(num_loads, seed=None): #note, should this cost prices  come f
 
     for i in range(0,num_loads):
         origin = random.choice(origin_list)
-        destination = random.choice(destination_list)
+        destination = random.choice([i for i in origin_list if i != origin])
         pickup_ts = base_date + dt.timedelta(days=random.randint(0, 364))
         delivery_ts = pickup_ts + dt.timedelta(days = random.randint(1,30))
         equipment = random.choice(equipment_list)
@@ -59,7 +60,8 @@ def generate_market_rates(num_lanes, seed=None):
     base_date = dt.datetime(2026, 1, 1)
 
     for i in range(0,num_lanes):
-        lane = f"{random.choice(origin_list)[:2]}{random.choice(destination_list)[:2]}"
+        origin = random.choice(origin_list)
+        lane = f"{origin[:2]}{random.choice([i for i in origin_list if i != origin])[:2]}"
         date = base_date + dt.timedelta(days=random.randint(0, 364))
         rate_per_mile = round(random.uniform(1.15, 1.40),2)
         # Rounded to 2 decimal places
